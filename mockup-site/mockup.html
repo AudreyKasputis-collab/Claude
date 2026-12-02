@@ -1,0 +1,150 @@
+<!doctype html>
+<html lang="fr">
+<head>
+<meta charset="utf-8">
+<title>Mockup ordinateur + téléphone</title>
+<style>
+  :root {
+    --bg: #f3f3f3;
+    --lid: #0b0b0d;
+    --lid-edge: #9b9b9f;
+    --base-top: #dadadc;
+    --base-bottom: #b4b4b8;
+    --notch: #a3a3a8;
+    --phone: #221f38;
+    --phone-edge: #3b3760;
+    --accent: #e8579f;
+  }
+  * { box-sizing: border-box; margin: 0; padding: 0; }
+  html, body { background: var(--bg); }
+  body.transparent, body.transparent #stage { background: transparent; }
+
+  #stage {
+    position: relative;
+    width: 1600px;
+    height: 1000px;
+    background: var(--bg);
+    overflow: hidden;
+  }
+
+  /* ---------- Ordinateur ---------- */
+  .laptop { position: absolute; left: 250px; top: 90px; width: 1180px; }
+  .lid {
+    position: relative;
+    background: var(--lid);
+    border: 3px solid var(--lid-edge);
+    border-bottom: none;
+    border-radius: 30px 30px 0 0;
+    padding: 30px 26px 34px;
+  }
+  .lid::before { /* caméra */
+    content: ""; position: absolute; top: 12px; left: 50%;
+    width: 7px; height: 7px; margin-left: -3.5px;
+    border-radius: 50%; background: #1f1f24;
+  }
+  .lid .screen {
+    position: relative;
+    width: 100%;
+    aspect-ratio: 16 / 10;
+    overflow: hidden;
+    background: #fff;
+  }
+  .base {
+    position: relative;
+    width: 1290px; margin-left: -55px; height: 26px;
+    background: linear-gradient(var(--base-top), var(--base-bottom));
+    border-radius: 2px 2px 16px 16px / 2px 2px 14px 14px;
+  }
+  .base::before { /* encoche d'ouverture */
+    content: ""; position: absolute; top: 0; left: 50%;
+    width: 190px; margin-left: -95px; height: 11px;
+    background: linear-gradient(#949499, var(--notch));
+    border-radius: 0 0 12px 12px;
+  }
+  .base-shadow {
+    position: absolute; left: 40px; right: 40px; bottom: -22px; height: 22px;
+    background: radial-gradient(ellipse at center, rgba(0,0,0,.22), rgba(0,0,0,0) 70%);
+    filter: blur(4px);
+  }
+
+  /* ---------- Téléphone ---------- */
+  .phone {
+    position: absolute; left: 115px; top: 245px;
+    width: 300px; height: 635px;
+    transform: rotate(5deg);
+    background: var(--phone);
+    border: 2px solid var(--phone-edge);
+    border-radius: 50px;
+    padding: 11px;
+    box-shadow: 18px 26px 40px rgba(0,0,0,.28), 4px 6px 10px rgba(0,0,0,.18);
+  }
+  .phone .screen {
+    position: relative; width: 100%; height: 100%;
+    border-radius: 39px; overflow: hidden; background: #fff;
+  }
+  .phone .notch {
+    position: absolute; top: 0; left: 50%; z-index: 2;
+    width: 46%; height: 27px; transform: translateX(-50%);
+    background: #000; border-radius: 0 0 18px 18px;
+  }
+  .phone .notch::after { /* caméra frontale */
+    content: ""; position: absolute; right: 22%; top: 9px;
+    width: 9px; height: 9px; border-radius: 50%; background: #1b1b2e;
+  }
+  .btn { position: absolute; width: 4px; background: var(--accent); border-radius: 2px; }
+  .btn.l { left: -5px; }  .btn.r { right: -5px; }
+  .tick { position: absolute; background: var(--accent); }
+  .tick.h { width: 9px; height: 3px; } .tick.v { width: 3px; height: 9px; }
+
+  /* ---------- Captures ---------- */
+  .screen img {
+    position: absolute; inset: 0; width: 100%; height: 100%;
+    object-fit: cover; object-position: top center; display: block;
+  }
+  .screen img:not([src]), .screen img[src=""] { display: none; }
+  .placeholder {
+    position: absolute; inset: 0; display: grid; place-items: center;
+    font: 600 22px/1.3 system-ui, -apple-system, "Segoe UI", sans-serif;
+    color: #8a5a7e; text-align: center;
+    background:
+      radial-gradient(60% 70% at 30% 30%, #f6d6ee, transparent 70%),
+      radial-gradient(50% 60% at 80% 70%, #fbe2f3, transparent 70%),
+      radial-gradient(40% 40% at 70% 95%, #fff6d4, transparent 70%),
+      #fbeef8;
+  }
+  .phone .placeholder { font-size: 16px; }
+  body.has-desktop .laptop .placeholder,
+  body.has-mobile .phone .placeholder { display: none; }
+</style>
+</head>
+<body>
+<div id="stage">
+  <div class="laptop">
+    <div class="lid">
+      <div class="screen">
+        <div class="placeholder">Capture du site<br>version ordinateur</div>
+        <img id="desktop" alt="">
+      </div>
+    </div>
+    <div class="base"><div class="base-shadow"></div></div>
+  </div>
+
+  <div class="phone">
+    <span class="btn l" style="top:118px;height:30px"></span>
+    <span class="btn l" style="top:170px;height:56px"></span>
+    <span class="btn l" style="top:238px;height:56px"></span>
+    <span class="btn r" style="top:196px;height:86px"></span>
+    <span class="tick v" style="left:-2px;top:62px"></span>
+    <span class="tick v" style="right:-2px;top:62px"></span>
+    <span class="tick v" style="left:-2px;bottom:62px"></span>
+    <span class="tick v" style="right:-2px;bottom:62px"></span>
+    <span class="tick h" style="left:58px;bottom:-2px"></span>
+    <div class="screen">
+      <div class="notch"></div>
+      <div class="placeholder">Capture du site<br>version téléphone</div>
+      <img id="mobile" alt="">
+    </div>
+  </div>
+</div>
+</body>
+</html>
